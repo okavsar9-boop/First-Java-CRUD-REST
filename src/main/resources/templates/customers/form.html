@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title th:text="${customerId} == null ? 'New customer' : 'Edit customer'">Customer</title>
+  <link rel="stylesheet" th:href="@{/css/app.css}">
+</head>
+<body>
+<header class="topbar">
+  <div>
+    <h1 th:text="${customerId} == null ? 'New customer' : 'Edit customer #' + ${customerId}">Customer</h1>
+    <p class="muted">First Java CRUD · REST · Student ID <strong>74026</strong></p>
+  </div>
+  <nav><a class="btn ghost" th:href="@{/customers}">← Back to list</a></nav>
+</header>
+
+<main class="narrow">
+  <form class="card" method="post" novalidate
+        th:action="${customerId} == null ? @{/customers} : @{/customers/{id}(id=${customerId})}"
+        th:object="${customer}">
+
+    <label for="firstName">First name</label>
+    <input id="firstName" th:field="*{firstName}" maxlength="100" required>
+    <p class="field-error" th:if="${#fields.hasErrors('firstName')}" th:errors="*{firstName}"></p>
+
+    <label for="lastName">Last name</label>
+    <input id="lastName" th:field="*{lastName}" maxlength="100" required>
+    <p class="field-error" th:if="${#fields.hasErrors('lastName')}" th:errors="*{lastName}"></p>
+
+    <label for="email">Email</label>
+    <input id="email" type="email" th:field="*{email}" maxlength="254" required>
+    <p class="field-error" th:if="${#fields.hasErrors('email')}" th:errors="*{email}"></p>
+
+    <div class="form-actions">
+      <a class="btn ghost" th:href="@{/customers}">Cancel</a>
+      <button class="btn primary" type="submit" th:text="${customerId} == null ? 'Add customer' : 'Save changes'">Save</button>
+    </div>
+  </form>
+</main>
+</body>
+</html>

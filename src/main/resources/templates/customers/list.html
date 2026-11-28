@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Customers</title>
+  <link rel="stylesheet" th:href="@{/css/app.css}">
+</head>
+<body>
+<header class="topbar">
+  <div>
+    <h1>Customers</h1>
+    <p class="muted">First Java CRUD · REST · Student ID <strong>74026</strong></p>
+  </div>
+  <nav>
+    <a class="btn ghost" th:href="@{/swagger-ui.html}">API docs</a>
+    <a class="btn primary" th:href="@{/customers/new}">+ New customer</a>
+  </nav>
+</header>
+
+<main>
+  <p class="flash ok" th:if="${message}" th:text="${message}" role="status"></p>
+  <p class="flash err" th:if="${error}" th:text="${error}" role="alert"></p>
+
+  <form class="search" method="get" th:action="@{/customers}">
+    <label for="name" class="sr">Search by name</label>
+    <input id="name" name="name" th:value="${name}" placeholder="Search by name, e.g. John">
+    <button class="btn secondary" type="submit">Search</button>
+    <a class="btn ghost" th:href="@{/customers}" th:if="${!#strings.isEmpty(name)}">Clear</a>
+    <span class="count" th:text="${#lists.size(customers)} + (${#lists.size(customers)} == 1 ? ' customer' : ' customers')"></span>
+  </form>
+
+  <table class="grid">
+    <thead>
+      <tr><th>ID</th><th>First name</th><th>Last name</th><th>Email</th><th class="right">Actions</th></tr>
+    </thead>
+    <tbody>
+      <tr th:each="c : ${customers}">
+        <td th:text="${c.id}"></td>
+        <td th:text="${c.firstName}"></td>
+        <td th:text="${c.lastName}"></td>
+        <td th:text="${c.email}"></td>
+        <td class="right actions">
+          <a class="btn ghost small" th:href="@{/customers/{id}/edit(id=${c.id})}">Edit</a>
+          <form th:action="@{/customers/{id}/delete(id=${c.id})}" method="post"
+                onsubmit="return confirm('Delete this customer?');">
+            <button class="btn danger small" type="submit">Delete</button>
+          </form>
+        </td>
+      </tr>
+      <tr th:if="${#lists.isEmpty(customers)}"><td colspan="5" class="empty">No customers found.</td></tr>
+    </tbody>
+  </table>
+</main>
+</body>
+</html>
