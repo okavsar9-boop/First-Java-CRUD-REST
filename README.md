@@ -137,7 +137,7 @@ The requests below were executed against the running application; the output is 
 | Filtering customers (`?name=john`) | [doc/08-filter-by-name.jpg](doc/08-filter-by-name.jpg) |
 | Error responses (404 and 400) | [doc/09-error-404-and-400.jpg](doc/09-error-404-and-400.jpg) |
 | `GET /api/info` | [doc/10-api-info.jpg](doc/10-api-info.jpg) |
-| Statistics endpoint | _to be added after the partner's Pull Request is merged_ |
+| Statistics endpoint (`GET /api/customers/statistics`, 200) | [doc/11-customers-statistics.jpg](doc/11-customers-statistics.jpg) |
 
 ![GUI](doc/01-application-running-gui.jpg)
 
