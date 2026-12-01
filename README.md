@@ -143,7 +143,7 @@ The requests below were executed against the running application; the output is 
 
 ## Team collaboration – statistics endpoint
 
-`GET /api/customers/statistics` returns `totalCustomers` and `contributorStudentId` and is implemented by my partner through a Pull Request. Until it is merged, this URL answers `400` because `statistics` is read as a customer id; once the partner's more specific mapping exists it takes precedence over `/api/customers/{id}`.
+`GET /api/customers/statistics` returns `totalCustomers` and `contributorStudentId` and was implemented by my partner (student ID 64613) through a Pull Request that is now merged. Its literal path takes precedence over `/api/customers/{id}`, and `totalCustomers` is counted from the database on every request.
 
-- Partner's Pull Request (statistics endpoint in this repository): _link – to be added after merge_
-- My equivalent Pull Request in my partner's repository: _link – to be added after merge_
+- Partner's Pull Request (statistics endpoint in this repository): [Pull Request #1 (merged)](https://github.com/okavsar9-boop/First-Java-CRUD-REST/pull/1)
+- My equivalent Pull Request in my partner's repository: [Pull Request #1 (merged)](https://github.com/vistula-team-project-64613/First-Java-CRUD-REST/pull/1)
